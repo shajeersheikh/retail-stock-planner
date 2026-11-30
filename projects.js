@@ -36,6 +36,8 @@ const projects = [
     description:"Calculate the reorder point and suggested purchase quantity using average demand, lead time and a safety-stock buffer.",
     fields:[quantity("daily","Average daily demand",12),quantity("lead","Supplier lead time (days)",5),quantity("safety","Safety stock",20),quantity("onHand","Stock on hand",51),quantity("incoming","Incoming purchase quantity",10),quantity("coverage","Additional coverage after lead time (days)",7)],
     run({daily,lead,safety,onHand,incoming,coverage}){
+      if (![daily,lead,safety,onHand,incoming,coverage].every(value => Number.isFinite(value) && value >= 0)) throw Error("Enter valid, non-negative inventory values.");
+      if (daily <= 0) throw Error("Average daily demand must be greater than zero.");
       const reorderPoint = Math.ceil(daily*lead+safety);
       const position = onHand+incoming;
       const target = Math.ceil(daily*(lead+coverage)+safety);
