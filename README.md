@@ -1,7 +1,63 @@
+<div align="center">
+
 # Retail Stock Planner
 
-Plan stock replenishment and group SKUs by annual consumption value.
+**A simple browser-based tool for replenishment planning and ABC inventory analysis.**
 
-Open `index.html` in a modern browser, select a tool and run the editable synthetic example. No account, installation or external connection is needed. The displayed business rules are simplified for practice.
+![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
+![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Synthetic-0f766e?style=for-the-badge)
 
-Apache License 2.0.
+</div>
+
+---
+
+## Overview
+
+Retail Stock Planner combines two inventory-planning exercises:
+
+- **Stock Reorder Planner** — estimate when replenishment is needed and the quantity to purchase.
+- **ABC Inventory Analyzer** — group SKUs by annual consumption value to support inventory prioritisation.
+
+## Run locally
+
+No installation, build step, account, or external connection is required.
+
+```bash
+git clone https://github.com/shajeersheikh/retail-stock-planner.git
+cd retail-stock-planner
+```
+
+Open `index.html` in a modern browser, choose a tool, edit the synthetic example, and run the analysis.
+
+## Suggested workflow
+
+1. Review the assumptions and units used by the sample.
+2. Enter representative product and demand values.
+3. Run the calculation.
+4. Check the result against actual lead times, supplier constraints, stock policy, and business context.
+
+## Concepts
+
+**Reorder planning** commonly considers demand during lead time and a buffer or safety-stock policy. The appropriate calculation depends on the inputs and replenishment policy used by the business.
+
+**ABC analysis** ranks items using annual consumption value, helping teams focus review effort on items with greater value impact. Classification thresholds should be selected to suit the inventory profile rather than treated as universal rules.
+
+## Scope and limitations
+
+- Uses simplified planning rules and synthetic data.
+- Does not connect to a live ERP, warehouse, supplier, or point-of-sale system.
+- Does not automatically create purchase orders.
+- Outputs are decision-support estimates; validate units, lead times, demand, and policy before operational use.
+
+## Related work
+
+Part of the [Operations Lab](https://github.com/shajeersheikh/operations-lab) project family.
+
+## Feedback
+
+Open an issue with synthetic inputs, the expected result, and the observed result.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
