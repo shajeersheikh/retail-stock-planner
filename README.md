@@ -2,7 +2,7 @@
 
 # Retail Stock Planner
 
-**A simple browser-based tool for replenishment planning and ABC inventory analysis.**
+**A browser-based inventory planning toolkit for stock reorders, ABC analysis, and slow-moving SKU review.**
 
 ![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
 ![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
