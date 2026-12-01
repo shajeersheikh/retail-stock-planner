@@ -1,5 +1,8 @@
 "use strict";
 
+// Round away float noise (1.1*50 = 55.00000000000001) before taking the ceiling.
+const ceil = value => Math.ceil(Number(value.toFixed(6)));
+
 const quantity = (key, label, value, extra = {}) => ({key, label, value, type: "number", min: 0, step: "any", ...extra});
 const area = (key, label, value, hint) => ({key, label, value, hint, type: "textarea"});
 const choice = (key, label, value, options) => ({key, label, value, options, type: "select"});
@@ -38,9 +41,9 @@ const projects = [
     run({daily,lead,safety,onHand,incoming,coverage}){
       if (![daily,lead,safety,onHand,incoming,coverage].every(value => Number.isFinite(value) && value >= 0)) throw Error("Enter valid, non-negative inventory values.");
       if (daily <= 0) throw Error("Average daily demand must be greater than zero.");
-      const reorderPoint = Math.ceil(daily*lead+safety);
+      const reorderPoint = ceil(daily*lead+safety);
       const position = onHand+incoming;
-      const target = Math.ceil(daily*(lead+coverage)+safety);
+      const target = ceil(daily*(lead+coverage)+safety);
       const order = position <= reorderPoint ? Math.max(0,target-position) : 0;
       return {headers:["Metric","Units"],rows:[["Inventory position",number(position)],["Reorder point",number(reorderPoint)],["Target level",number(target)],["Suggested order",number(order)]]};
     }
@@ -50,7 +53,14 @@ const projects = [
     description:"Rank SKUs by annual consumption value. Items that cross a cutoff stay in the class they started in. Default cutoffs are 80% for A and 95% for B.",
     fields:[area("items","SKU activity","RICE-5KG,800,1400\nOIL-1L,500,490\nSOAP,900,80\nTEA,230,250\nSALT,160,70","SKU, annual quantity, unit cost (PKR).")],
     run({items}){
-      const records = lines(items,3).map(([sku,volume,cost])=>[sku,amount(volume)*amount(cost)]).sort((left,right)=>right[1]-left[1]);
+      const parsed = lines(items,3);
+      const seen = new Set();
+      for (const [sku] of parsed) {
+        const key = sku.toLowerCase();
+        if (seen.has(key)) throw Error("Duplicate SKU: "+sku+".");
+        seen.add(key);
+      }
+      const records = parsed.map(([sku,volume,cost])=>[sku,amount(volume)*amount(cost)]).sort((left,right)=>right[1]-left[1]);
       const total = records.reduce((sum,row)=>sum+row[1],0);
       if (!total) throw Error("At least one SKU must have positive annual value.");
       let cumulative=0;
