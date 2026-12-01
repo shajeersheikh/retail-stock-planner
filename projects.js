@@ -62,6 +62,31 @@ const projects = [
       })};
     }
   }
+  ,{
+    id:"slow-movers",group:"Retail",title:"Slow-Moving Stock Review",
+    description:"Screen SKUs by days of stock cover and estimated inventory value to highlight items that may need replenishment or review.",
+    fields:[area("items","SKU stock snapshot","RICE-5KG,40,2,1400\\nOIL-1L,18,1.5,490\\nSEASONAL,25,0,220","SKU, quantity on hand, average daily demand, unit cost (PKR). Use 0 demand when there has been no recent movement."),quantity("threshold","Slow-moving threshold (days)",30,{min:1})],
+    run({items,threshold}){
+      if(!Number.isFinite(threshold)||threshold<=0) throw Error("Slow-moving threshold must be greater than zero days.");
+      const records=lines(items,4).map(([sku,stock,demand,cost],index)=>{
+        const quantity=amount(stock),daily=amount(demand),unitCost=amount(cost);
+        return {sku,quantity,daily,unitCost,index};
+      });
+      const seen=new Set();
+      for(const item of records){
+        const key=item.sku.toLowerCase();
+        if(seen.has(key)) throw Error("Duplicate SKU: "+item.sku+".");
+        seen.add(key);
+      }
+      const rows=records.map(item=>{
+        const cover=item.daily===0?null:item.quantity/item.daily;
+        const status=item.daily===0?"No recent demand":cover>threshold?"Review slow-moving stock":"Within threshold";
+        return [item.sku,cover===null?"No demand":number(cover)+" days",money(item.quantity*item.unitCost),status];
+      });
+      return {headers:["SKU","Days of cover","Estimated stock value","Review status"],rows};
+    }
+  }
+
 ];
 
 if (typeof module !== "undefined") module.exports = projects;
