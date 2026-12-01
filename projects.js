@@ -65,7 +65,7 @@ const projects = [
   ,{
     id:"slow-movers",group:"Retail",title:"Slow-Moving Stock Review",
     description:"Screen SKUs by days of stock cover and estimated inventory value to highlight items that may need replenishment or review.",
-    fields:[area("items","SKU stock snapshot","RICE-5KG,40,2,1400\\nOIL-1L,18,1.5,490\\nSEASONAL,25,0,220","SKU, quantity on hand, average daily demand, unit cost (PKR). Use 0 demand when there has been no recent movement."),quantity("threshold","Slow-moving threshold (days)",30,{min:1})],
+    fields:[area("items","SKU stock snapshot","RICE-5KG,40,2,1400\nOIL-1L,18,1.5,490\nSEASONAL,25,0,220","SKU, quantity on hand, average daily demand, unit cost (PKR). Use 0 demand when there has been no recent movement."),quantity("threshold","Slow-moving threshold (days)",30,{min:1})],
     run({items,threshold}){
       if(!Number.isFinite(threshold)||threshold<=0) throw Error("Slow-moving threshold must be greater than zero days.");
       const records=lines(items,4).map(([sku,stock,demand,cost],index)=>{
