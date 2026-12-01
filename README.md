@@ -14,10 +14,11 @@
 
 ## Overview
 
-Retail Stock Planner combines two inventory-planning exercises:
+Retail Stock Planner combines three inventory-planning exercises:
 
 - **Stock Reorder Planner** — estimate when replenishment is needed and the quantity to purchase.
 - **ABC Inventory Analyzer** — group SKUs by annual consumption value to support inventory prioritisation.
+- **Slow-Moving Stock Review** — screen SKUs by days of cover and estimated stock value, highlighting no-demand and slow-moving items.
 
 ## Run locally
 
@@ -29,6 +30,19 @@ cd retail-stock-planner
 ```
 
 Open `index.html` in a modern browser, choose a tool, edit the synthetic example, and run the analysis.
+
+## Slow-moving stock input
+
+Paste one SKU per line using four comma-separated fields:
+
+```text
+SKU, quantity on hand, average daily demand, unit cost (PKR)
+RICE-5KG,40,2,1400
+OIL-1L,18,1.5,490
+SEASONAL,25,0,220
+```
+
+Set a days-of-cover threshold to flag items for review. A SKU with zero average daily demand is marked **No recent demand**. Days of cover are a screening estimate, not a substitute for a true inventory-age report based on receipt or batch dates.
 
 ## Suggested workflow
 
