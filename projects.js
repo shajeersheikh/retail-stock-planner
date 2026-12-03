@@ -5,10 +5,8 @@ const ceil = value => Math.ceil(Number(value.toFixed(6)));
 
 const quantity = (key, label, value, extra = {}) => ({key, label, value, type: "number", min: 0, step: "any", ...extra});
 const area = (key, label, value, hint) => ({key, label, value, hint, type: "textarea"});
-const choice = (key, label, value, options) => ({key, label, value, options, type: "select"});
 const money = value => value.toLocaleString("en-PK", {style:"currency", currency:"PKR", maximumFractionDigits:2});
 const number = value => new Intl.NumberFormat("en", {maximumFractionDigits:2}).format(value);
-const date = value => value.toISOString().slice(0,10);
 
 function lines(text, columns) {
   const records = text.trim().split(/\r?\n/).filter(line => line.trim());
@@ -23,13 +21,6 @@ function lines(text, columns) {
 function amount(text) {
   const value = Number(text);
   if (!Number.isFinite(value) || value < 0) throw Error("Use valid, nonnegative amounts.");
-  return value;
-}
-
-function parseDate(text) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) throw Error("Use a date in YYYY-MM-DD format.");
-  const value = new Date(text + "T00:00:00Z");
-  if (!Number.isFinite(+value) || date(value) !== text) throw Error("Enter a valid calendar date.");
   return value;
 }
 
